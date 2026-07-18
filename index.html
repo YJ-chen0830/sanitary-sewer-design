@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🚰 污水下水道管徑坡度設計 | Sanitary Sewer Diameter & Slope Design</title>
+<script src="https://yj-chen0830.github.io/jrh-core/jrh-core.js?v=3" defer></script>
+<style>
+  :root{--navy:#0b1f3a;--navy2:#13284a;--gold:#c9a14a;--gold2:#e0bf6e;--bg:#f5f3ee;--ink:#1c2530;--line:#d8d2c2;--ok:#1a7d3a;--ng:#c0392b;}
+  *{box-sizing:border-box;}
+  body{margin:0;font-family:"Noto Sans TC","Segoe UI",sans-serif;background:var(--bg);color:var(--ink);}
+  header{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#f5f3ee;padding:28px 32px;}
+  header h1{margin:0;font-size:22px;}
+  header span{color:var(--gold2);font-size:13px;display:block;margin-top:4px;}
+  main{max-width:1100px;margin:0 auto;padding:28px 20px 60px;}
+  .grid{display:grid;grid-template-columns:360px 1fr;gap:24px;}
+  @media(max-width:860px){.grid{grid-template-columns:1fr;}}
+  .card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 24px;box-shadow:0 2px 8px rgba(0,0,0,.05);}
+  .card h2{font-size:14.5px;margin:0 0 18px;color:var(--navy);font-weight:700;display:flex;align-items:center;gap:8px;border-bottom:2px solid var(--gold);padding-bottom:10px;}
+  label{display:block;font-size:12px;color:#666;margin:10px 0 4px;font-weight:500;}
+  input,select{width:100%;padding:8px 11px;border:1.5px solid var(--line);border-radius:7px;font-size:13.5px;background:#fafaf8;}
+  input:focus,select:focus{outline:none;border-color:var(--gold);}
+  .sec{font-size:12px;font-weight:700;color:var(--navy);margin:16px 0 6px;border-left:4px solid var(--gold);padding-left:9px;letter-spacing:.04em;text-transform:uppercase;}
+  .note{font-size:11.5px;color:#666;margin-top:12px;line-height:1.75;background:#f9f7f2;border-radius:6px;padding:9px 12px;}
+  .hint{font-size:11px;color:#8a8a8a;margin-top:6px;line-height:1.6;}
+  button.calc-btn{margin-top:16px;width:100%;padding:12px;border:none;border-radius:8px;background:var(--navy);color:#fff;font-size:14.5px;font-weight:700;cursor:pointer;}
+  button.calc-btn:hover{background:var(--navy2);}
+  button.pro-btn{margin-top:12px;width:100%;padding:12px;border:none;border-radius:8px;background:var(--gold);color:var(--navy);font-size:14.5px;font-weight:700;cursor:pointer;}
+  button.pro-btn:hover{filter:brightness(1.08);}
+  button.sub-btn{margin-top:10px;width:100%;padding:10px;border:1px solid var(--gold);border-radius:8px;background:#fff7e6;color:var(--navy);font-size:13px;font-weight:700;cursor:pointer;}
+  button.sub-btn:hover{background:#fff1cf;}
+  table{width:100%;border-collapse:collapse;margin-top:10px;border:1px solid var(--line);border-radius:8px;overflow:hidden;}
+  th{background:var(--navy);color:#f5f3ee;font-weight:600;font-size:12px;padding:9px 10px;text-align:left;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  td{padding:9px 10px;font-size:13px;border-bottom:1px solid var(--line);vertical-align:top;}
+  tr:nth-child(even) td{background:#f9f7f3;}
+  td:last-child{text-align:right;font-weight:700;}
+  .ok{color:var(--ok);font-weight:700;}
+  .ng{color:var(--ng);font-weight:700;}
+  .summary-box{margin-top:14px;padding:14px 16px;border-radius:10px;border:1px solid var(--line);background:#fafaf8;}
+  .summary-box.ok{border-color:#b7d8c2;background:#f3fbf6;}
+  .summary-box.ng{border-color:#e8c2bb;background:#fff7f5;}
+  .summary-box h3{margin:0 0 8px;font-size:14px;color:var(--navy);}
+  .summary-box p{margin:0;font-size:13px;line-height:1.75;color:#34495e;}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
+  .chip{padding:5px 10px;border-radius:999px;font-size:11.5px;font-weight:700;background:#f2efe8;color:#5a5a5a;border:1px solid var(--line);}
+  .chip.ok{background:#eef9f1;color:var(--ok);border-color:#b7d8c2;}
+  .chip.ng{background:#fff0ee;color:var(--ng);border-color:#e8c2bb;}
+  details.proc{margin-top:16px;border:1px solid var(--line);border-radius:8px;background:#fafaf8;overflow:hidden;}
+  details.proc summary{cursor:pointer;padding:10px 14px;font-weight:700;font-size:13px;color:var(--navy);user-select:none;list-style:none;display:flex;align-items:center;gap:6px;}
+  details.proc summary::before{content:"▶";font-size:10px;transition:transform .2s;}
+  details[open].proc summary::before{transform:rotate(90deg);}
+  details.proc pre{margin:0;padding:12px 16px 16px;font-family:"Courier New",monospace;font-size:11.5px;line-height:1.9;white-space:pre-wrap;color:#2c3e50;border-top:1px solid var(--line);}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;}
+  @media(max-width:640px){.row2,.row3{grid-template-columns:1fr;}}
+  .proj-section{background:#fff;border:1px solid var(--gold);border-radius:10px;padding:18px 22px;margin-bottom:20px;}
+  .proj-section h3{margin:0 0 12px;color:var(--navy);font-size:14px;font-weight:700;}
+  .proj-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  @media(max-width:600px){.proj-grid{grid-template-columns:1fr;}}
+  .mob-tabs{display:none;}
+  @media screen and (max-width:767px){
+    .mob-tabs{display:flex;background:var(--bg);border-bottom:2px solid var(--line);margin:0 -20px 0;padding:0 20px;}
+    .mob-tab{flex:1;padding:11px 4px;text-align:center;font-size:13.5px;font-weight:700;color:#888;cursor:pointer;background:transparent;border:none;border-bottom:3px solid transparent;}
+    .mob-tab.active{color:var(--navy);border-bottom-color:var(--gold);}
+    .grid{display:block;}
+    .grid>.card{display:none;}
+    .grid>.card.mob-active{display:block;}
+  }
+  @media print{
+    header,.no-print{display:none!important;}
+    body{background:#fff;margin:0;font-size:9pt;line-height:1.5;color:#111;}
+    main{padding:0;max-width:100%!important;}
+    .grid{grid-template-columns:1fr!important;gap:10pt!important;}
+    .card{box-shadow:none!important;border:1px solid #ccc!important;border-radius:4pt!important;padding:10pt 12pt!important;break-inside:avoid;}
+    .card h2{font-size:10.5pt!important;padding-bottom:6pt!important;margin-bottom:9pt!important;}
+    label{font-size:8pt!important;margin:6pt 0 2pt!important;}
+    .sec{font-size:8pt!important;margin:10pt 0 4pt!important;}
+    .note,.hint{font-size:7.5pt!important;padding:6pt 9pt!important;}
+    table{border:1px solid #bbb!important;border-radius:0!important;margin-top:6pt!important;}
+    th{font-size:8pt!important;padding:5pt 7pt!important;background:#0b1f3a!important;color:#fff!important;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+    td{font-size:8.5pt!important;padding:5pt 7pt!important;}
+    tr:nth-child(even) td{background:#f5f5f5!important;}
+    .summary-box{border:1pt solid #bbb!important;background:#fafafa!important;}
+    details.proc{display:block!important;margin-top:10pt!important;border:1pt solid #0b1f3a!important;border-radius:4pt!important;break-inside:avoid;background:#f9f9f6!important;}
+    details.proc>summary{display:none!important;}
+    details.proc::before{content:"📋  計算過程（供第三方檢核）";display:block;font-weight:700;font-size:8pt;color:#0b1f3a;padding:6pt 10pt 4pt;border-bottom:1px solid #ccc;letter-spacing:.04em;}
+    details.proc>pre{font-size:7pt!important;line-height:1.65!important;white-space:pre-wrap!important;padding:6pt 10pt 10pt!important;color:#1a1a1a!important;font-family:"Courier New",monospace!important;}
+    .proj-section{border:1.5pt solid #0b1f3a!important;border-radius:4pt!important;}
+    button.pro-btn,button.calc-btn,button.sub-btn{display:none!important;}
+    @page{margin:15mm 12mm;size:A4;}
+  }
+</style>
+</head>
+<body data-tool="ssd">
+<header>
+  <a href="https://yj-chen0830.github.io/engineering-hub/" style="color:var(--gold2);font-size:12.5px;text-decoration:none;display:inline-block;margin-bottom:8px;">← 返回工程計算中心</a>
+  <h1>🚰 污水下水道管徑坡度設計</h1>
+  <span>圓形管渠部分滿流 · Manning 精確幾何 · 二分法疊代求解流量 / 流速 / 滿流比</span>
+</header>
+<main>
+
+<div class="proj-section no-print" id="projSection">
+  <h3>📁 專案資訊（列印時帶入計算書封面）</h3>
+  <div class="proj-grid">
+    <div><label>工程名稱</label><input id="pj-name" placeholder="○○污水下水道工程"></div>
+    <div><label>工程地點</label><input id="pj-loc" placeholder="○○市○○區"></div>
+    <div><label>承造廠商</label><input id="pj-contractor" placeholder="○○營造股份有限公司"></div>
+    <div><label>文件編號</label><input id="pj-docno" placeholder="SSD-CAL-001"></div>
+    <div><label>計算者</label><input id="pj-calc" placeholder="姓名"></div>
+    <div><label>審核者</label><input id="pj-review" placeholder="姓名"></div>
+    <div><label>計算日期</label><input id="pj-date" type="date"></div>
+  </div>
+</div>
+
+<div class="mob-tabs">
+  <button class="mob-tab active" onclick="switchMobTab('ssd-in',this)">📋 輸入參數</button>
+  <button class="mob-tab" id="mobTab-ssd-r" onclick="switchMobTab('ssd-r',this)">📊 計算結果</button>
+</div>
+
+<div class="grid">
+  <div class="card mob-active" data-tab="ssd-in">
+    <h2>污水設計條件</h2>
+
+    <div class="sec">設計流量</div>
+    <label>設計流量 Q (L/s，可直接輸入)</label>
+    <input id="ssd-Q" type="number" value="15" step="0.1" min="0.01">
+    <div class="hint">若已知設計流量可直接使用；若尚未估算，可用下方服務人口法帶入。</div>
+
+    <div class="row3">
+      <div><label>服務人口 (人)</label><input id="ssd-pop" type="number" value="3000" step="1" min="0"></div>
+      <div><label>平均日用水量 (L/人·日)</label><input id="ssd-water" type="number" value="300" step="10" min="0"></div>
+      <div><label>尖峰係數</label><input id="ssd-peak" type="number" value="1.44" step="0.01" min="0.1"></div>
+    </div>
+    <button class="sub-btn no-print" onclick="estimateFlow()">以服務人口估算並回填 Q</button>
+
+    <div class="sec">管渠參數</div>
+    <div class="row2">
+      <div>
+        <label>標準管徑 D (mm)</label>
+        <select id="ssd-D-select" onchange="syncDiameter()">
+          <option value="200">200</option>
+          <option value="250">250</option>
+          <option value="300" selected>300</option>
+          <option value="350">350</option>
+          <option value="400">400</option>
+          <option value="450">450</option>
+          <option value="500">500</option>
+          <option value="600">600</option>
+          <option value="custom">自訂</option>
+        </select>
+      </div>
+      <div><label>實際管徑 D (mm)</label><input id="ssd-D" type="number" value="300" step="1" min="50"></div>
+    </div>
+    <div class="row2">
+      <div><label>管渠坡度 S (‰)</label><input id="ssd-S" type="number" value="3" step="0.1" min="0.1"></div>
+      <div><label>Manning 糙度係數 n</label><input id="ssd-n" type="number" value="0.013" step="0.001" min="0.008"></div>
+    </div>
+
+    <div class="sec">設計限制</div>
+    <div class="row3">
+      <div><label>最小自淨流速 v_min (m/s)</label><input id="ssd-vmin" type="number" value="0.6" step="0.05" min="0"></div>
+      <div><label>最大容許流速 v_max (m/s)</label><input id="ssd-vmax" type="number" value="4.5" step="0.1" min="0.1"></div>
+      <div><label>最大滿流比 y/D_max</label><input id="ssd-ymax" type="number" value="0.75" step="0.01" min="0.05" max="0.99"></div>
+    </div>
+
+    <button class="calc-btn" onclick="calcSSD()">計算管徑坡度檢核</button>
+    <div class="note">採圓形管渠部分滿流 Manning 公式精確幾何，二分法直接對中心角 θ 疊代求解，使 Q(θ)=Q_design。未採近似查表。若設計流量大於該管徑在該坡度下之滿管流量，代表自由液面流條件下無解，應調整管徑、坡度或改採壓力流系統另行設計。</div>
+  </div>
+
+  <div class="card" data-tab="ssd-r">
+    <h2>檢核結果</h2>
+    <div id="ssd-result"><p style="color:#888">尚未計算</p></div>
+    <details class="proc" id="ssd-proc" style="display:none">
+      <summary>📋 計算過程（供第三方檢核）</summary>
+      <pre id="ssd-proc-text"></pre>
+    </details>
+    <button class="pro-btn no-print" onclick="openPro()">📄 產出計算書 PDF</button>
+  </div>
+</div>
+
+</main>
+
+<script>
+function switchMobTab(name,btn){
+  btn.parentElement.querySelectorAll('.mob-tab').forEach(function(t){t.classList.remove('active');});
+  btn.classList.add('active');
+  btn.parentElement.nextElementSibling.querySelectorAll('.card').forEach(function(c){
+    c.classList.toggle('mob-active',c.dataset.tab===name);
+  });
+}
+function openPro(){ JRH.checkEmail(function(){ jrhPrint('污水下水道管徑坡度設計計算書'); }); }
+function v(id){ return parseFloat(document.getElementById(id).value)||0; }
+function f0(x){ return Number(x).toFixed(0); }
+function f1(x){ return Number(x).toFixed(1); }
+function f2(x){ return Number(x).toFixed(2); }
+function f3(x){ return Number(x).toFixed(3); }
+function f4(x){ return Number(x).toFixed(4); }
+function f5(x){ return Number(x).toFixed(5); }
+
+function syncDiameter(){
+  var sel = document.getElementById('ssd-D-select').value;
+  if(sel !== 'custom') document.getElementById('ssd-D').value = sel;
+}
+
+function estimateFlow(){
+  var pop = v('ssd-pop');
+  var water = v('ssd-water');
+  var peak = v('ssd-peak');
+  var q = pop * water * peak / 86400;
+  document.getElementById('ssd-Q').value = f2(q);
+}
+
+function sewerGeom(theta, D, n, slope){
+  var A = (D * D / 8) * (theta - Math.sin(theta));
+  var P = D * theta / 2;
+  var R = A / P;
+  var Q = (1 / n) * A * Math.pow(R, 2 / 3) * Math.sqrt(slope);
+  var yRatio = (1 - Math.cos(theta / 2)) / 2;
+  var depth = D * yRatio;
+  var velocity = Q / A;
+  return {theta:theta, A:A, P:P, R:R, Q:Q, yRatio:yRatio, depth:depth, v:velocity};
+}
+
+function solveThetaForQ(qDesign, D, n, slope){
+  var thetaMin = 1e-9;
+  var thetaMax = 2 * Math.PI - 1e-9;
+  var qFull = sewerGeom(thetaMax, D, n, slope).Q;
+  if(qDesign <= 0){
+    return {ok:false, reason:'設計流量需大於 0。', qFull:qFull};
+  }
+  if(qDesign > qFull){
+    return {ok:false, reason:'設計流量已超過此管徑與坡度組合之滿管流量，自由液面部分滿流無解。', qFull:qFull};
+  }
+
+  var lo = thetaMin;
+  var hi = thetaMax;
+  var iter = [];
+  var mid = 0;
+  var state = null;
+  var tol = Math.max(qDesign * 1e-10, 1e-12);
+  var maxIter = 120;
+  for(var i=1;i<=maxIter;i++){
+    mid = (lo + hi) / 2;
+    state = sewerGeom(mid, D, n, slope);
+    var diff = state.Q - qDesign;
+    if(i <= 8 || i === 10 || i === 20 || Math.abs(diff) <= tol || i === maxIter){
+      iter.push({i:i, theta:mid, q:state.Q, diff:diff, yRatio:state.yRatio, v:state.v});
+    }
+    if(Math.abs(diff) <= tol || (hi - lo) < 1e-12){
+      return {ok:true, state:state, iterations:i, log:iter, tol:tol};
+    }
+    if(diff > 0) hi = mid;
+    else lo = mid;
+  }
+  return {ok:true, state:state, iterations:maxIter, log:iter, tol:tol};
+}
+
+function buildRecommendations(flags, qFullExceeded, Dmm, Spermil){
+  var list = [];
+  if(qFullExceeded){
+    list.push('設計流量已大於滿管能力，優先加大管徑；若受地形限制，也可同步提高坡度後重新檢核。');
+    return list;
+  }
+  if(!flags.velocityMin) list.push('實際流速偏低，建議提高坡度或減小管徑，以提升自淨能力。');
+  if(!flags.velocityMax) list.push('實際流速偏高，建議減小坡度或加大管徑，以避免沖刷。');
+  if(!flags.depth) list.push('滿流比超過上限，建議加大管徑或提高坡度，避免接近壓力流。');
+  if(list.length === 0) list.push('本組管徑與坡度可滿足自淨流速、沖刷控制與滿流比限制。');
+  return list;
+}
+
+function calcSSD(){
+  var qLs = v('ssd-Q');
+  var Dmm = v('ssd-D');
+  var Spermil = v('ssd-S');
+  var n = v('ssd-n');
+  var vMin = v('ssd-vmin');
+  var vMax = v('ssd-vmax');
+  var yMax = v('ssd-ymax');
+
+  var result = document.getElementById('ssd-result');
+  var proc = document.getElementById('ssd-proc');
+  var procText = document.getElementById('ssd-proc-text');
+
+  if(qLs <= 0 || Dmm <= 0 || Spermil <= 0 || n <= 0 || vMax <= 0 || yMax <= 0 || yMax >= 1){
+    result.innerHTML = '<div class="summary-box ng"><h3>輸入錯誤</h3><p>請確認 Q、D、S、n、v_max 皆大於 0，且 y/D_max 介於 0 與 1 之間。</p></div>';
+    proc.style.display = 'none';
+    return;
+  }
+
+  var qDesign = qLs / 1000;
+  var D = Dmm / 1000;
+  var slope = Spermil / 1000;
+  var full = sewerGeom(2 * Math.PI, D, n, slope);
+  var solved = solveThetaForQ(qDesign, D, n, slope);
+
+  if(!solved.ok){
+    var recFail = buildRecommendations({}, true, Dmm, Spermil);
+    result.innerHTML =
+      '<table><tr><th>項目</th><th>數值</th></tr>' +
+      '<tr><td>設計流量 Q</td><td>' + f2(qLs) + ' L/s</td></tr>' +
+      '<tr><td>滿管流量 Q_full</td><td>' + f2(full.Q * 1000) + ' L/s</td></tr>' +
+      '<tr><td>滿管流速 v_full</td><td>' + f3(full.v) + ' m/s</td></tr>' +
+      '<tr><td>判定</td><td><span class="ng">NG</span></td></tr></table>' +
+      '<div class="summary-box ng"><h3>自由液面部分滿流無解</h3><p>' + solved.reason + ' 建議：' + recFail.join(' ') + '</p></div>';
+    procText.textContent =
+      '【輸入】Q=' + f2(qLs) + ' L/s, D=' + f0(Dmm) + ' mm, S=' + f3(Spermil) + ' ‰, n=' + f3(n) + '\n' +
+      '【滿管能力】Q_full=' + f5(full.Q) + ' m³/s = ' + f2(full.Q * 1000) + ' L/s\n' +
+      '【判定】Q_design > Q_full，故在自由液面部分滿流條件下無 θ ∈ (0,2π) 可使 Q(θ)=Q_design。';
+    proc.style.display = '';
+    if(window.innerWidth < 768){ var btnFail = document.getElementById('mobTab-ssd-r'); if(btnFail) switchMobTab('ssd-r', btnFail); }
+    return;
+  }
+
+  var s = solved.state;
+  var flags = {
+    velocityMin: s.v >= vMin,
+    velocityMax: s.v <= vMax,
+    depth: s.yRatio <= yMax
+  };
+  var okAll = flags.velocityMin && flags.velocityMax && flags.depth;
+  var rec = buildRecommendations(flags, false, Dmm, Spermil);
+  var chips = [
+    '<span class="chip ' + (flags.velocityMin ? 'ok' : 'ng') + '">v ≥ v_min: ' + (flags.velocityMin ? 'OK' : 'NG') + '</span>',
+    '<span class="chip ' + (flags.velocityMax ? 'ok' : 'ng') + '">v ≤ v_max: ' + (flags.velocityMax ? 'OK' : 'NG') + '</span>',
+    '<span class="chip ' + (flags.depth ? 'ok' : 'ng') + '">y/D ≤ y/D_max: ' + (flags.depth ? 'OK' : 'NG') + '</span>'
+  ].join('');
+
+  result.innerHTML =
+    '<table><tr><th>項目</th><th>數值</th></tr>' +
+    '<tr><td>收斂中心角 θ</td><td>' + f5(s.theta) + ' rad</td></tr>' +
+    '<tr><td>斷面積 A</td><td>' + f5(s.A) + ' m²</td></tr>' +
+    '<tr><td>濕周 P</td><td>' + f5(s.P) + ' m</td></tr>' +
+    '<tr><td>水力半徑 R</td><td>' + f5(s.R) + ' m</td></tr>' +
+    '<tr><td>實際流速 v</td><td>' + f3(s.v) + ' m/s</td></tr>' +
+    '<tr><td>水深 d</td><td>' + f3(s.depth) + ' m</td></tr>' +
+    '<tr><td>滿流比 y/D</td><td>' + f4(s.yRatio) + '</td></tr>' +
+    '<tr><td>滿管流量 Q_full</td><td>' + f2(full.Q * 1000) + ' L/s</td></tr>' +
+    '<tr><td>滿管流速 v_full</td><td>' + f3(full.v) + ' m/s</td></tr>' +
+    '<tr><td>疊代次數</td><td>' + solved.iterations + '</td></tr>' +
+    '<tr><td>總判定</td><td>' + (okAll ? '<span class="ok">OK</span>' : '<span class="ng">NG</span>') + '</td></tr>' +
+    '</table>' +
+    '<div class="summary-box ' + (okAll ? 'ok' : 'ng') + '">' +
+    '<h3>' + (okAll ? '檢核通過' : '檢核不通過') + '</h3>' +
+    '<p>' + rec.join(' ') + '</p>' +
+    '<div class="chips">' + chips + '</div>' +
+    '</div>';
+
+  var logText = solved.log.map(function(item){
+    return '  Iter ' + item.i +
+      ': θ=' + f5(item.theta) +
+      ' rad, Q=' + f5(item.q * 1000) +
+      ' L/s, 誤差=' + f8(item.diff * 1000) +
+      ' L/s, y/D=' + f5(item.yRatio) +
+      ', v=' + f4(item.v) + ' m/s';
+  }).join('\n');
+
+  var procLines = [];
+  procLines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+  procLines.push('  污水下水道管徑坡度設計計算過程（圓形管渠部分滿流 Manning 精確解）');
+  procLines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+  procLines.push('');
+  procLines.push('【輸入】');
+  procLines.push('  設計流量 Q = ' + f2(qLs) + ' L/s = ' + f5(qDesign) + ' m³/s');
+  procLines.push('  管徑 D = ' + f0(Dmm) + ' mm = ' + f3(D) + ' m');
+  procLines.push('  坡度 S = ' + f3(Spermil) + ' ‰ = ' + f5(slope));
+  procLines.push('  Manning n = ' + f3(n));
+  procLines.push('  v_min = ' + f3(vMin) + ' m/s, v_max = ' + f3(vMax) + ' m/s, y/D_max = ' + f3(yMax));
+  procLines.push('');
+  procLines.push('【一】圓形管部分滿流幾何與 Manning 公式');
+  procLines.push('  A(θ) = (D²/8)(θ - sinθ)');
+  procLines.push('  P(θ) = Dθ/2');
+  procLines.push('  R(θ) = A/P');
+  procLines.push('  Q(θ) = (1/n) × A × R^(2/3) × S^(1/2)');
+  procLines.push('  y/D = (1 - cos(θ/2))/2');
+  procLines.push('');
+  procLines.push('【二】滿管能力檢核');
+  procLines.push('  θ_full = 2π = ' + f5(2 * Math.PI) + ' rad');
+  procLines.push('  A_full = πD²/4 = ' + f5(full.A) + ' m²');
+  procLines.push('  P_full = πD = ' + f5(full.P) + ' m');
+  procLines.push('  R_full = D/4 = ' + f5(full.R) + ' m');
+  procLines.push('  Q_full = ' + f5(full.Q) + ' m³/s = ' + f2(full.Q * 1000) + ' L/s');
+  procLines.push('  v_full = Q_full / A_full = ' + f3(full.v) + ' m/s');
+  procLines.push('');
+  procLines.push('【三】二分法求解 Q(θ)=Q_design');
+  procLines.push('  初始區間：θ ∈ (0, 2π)');
+  procLines.push('  收斂容許誤差：|Q(θ)-Q_design| ≤ ' + f10(solved.tol * 1000) + ' L/s');
+  procLines.push('  收斂次數：' + solved.iterations);
+  procLines.push(logText);
+  procLines.push('');
+  procLines.push('【四】收斂結果代入');
+  procLines.push('  θ = ' + f5(s.theta) + ' rad');
+  procLines.push('  A = (' + f3(D) + '²/8)×(θ - sinθ) = ' + f5(s.A) + ' m²');
+  procLines.push('  P = ' + f3(D) + '×θ/2 = ' + f5(s.P) + ' m');
+  procLines.push('  R = A/P = ' + f5(s.R) + ' m');
+  procLines.push('  Q = (1/' + f3(n) + ')×' + f5(s.A) + '×' + f5(Math.pow(s.R, 2 / 3)) + '×√' + f5(slope) + ' = ' + f5(s.Q) + ' m³/s');
+  procLines.push('  v = Q/A = ' + f3(s.v) + ' m/s');
+  procLines.push('  y/D = (1 - cos(θ/2))/2 = ' + f5(s.yRatio));
+  procLines.push('  d = D × y/D = ' + f3(D) + ' × ' + f5(s.yRatio) + ' = ' + f3(s.depth) + ' m');
+  procLines.push('');
+  procLines.push('【五】判定');
+  procLines.push('  v = ' + f3(s.v) + ' m/s ' + (flags.velocityMin ? '≥' : '<') + ' v_min = ' + f3(vMin) + ' → ' + (flags.velocityMin ? 'OK' : 'NG'));
+  procLines.push('  v = ' + f3(s.v) + ' m/s ' + (flags.velocityMax ? '≤' : '>') + ' v_max = ' + f3(vMax) + ' → ' + (flags.velocityMax ? 'OK' : 'NG'));
+  procLines.push('  y/D = ' + f5(s.yRatio) + ' ' + (flags.depth ? '≤' : '>') + ' y/D_max = ' + f3(yMax) + ' → ' + (flags.depth ? 'OK' : 'NG'));
+  procLines.push('  總判定：' + (okAll ? 'OK' : 'NG'));
+  procLines.push('  改善建議：' + rec.join(' '));
+  procLines.push('');
+  procLines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+  procLines.push('  備註：本工具僅供污水下水道初步水理檢核，正式設計仍應配合上游集水推估、下游水位、管材、覆土、接頭與施工條件綜合判斷。');
+  procLines.push('━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━');
+  procText.textContent = procLines.join('\n');
+  proc.style.display = '';
+  if(window.innerWidth < 768){ var btn = document.getElementById('mobTab-ssd-r'); if(btn) switchMobTab('ssd-r', btn); }
+}
+
+function f8(x){ return Number(x).toFixed(8); }
+function f10(x){ return Number(x).toFixed(10); }
+
+document.getElementById('pj-date').value = new Date().toISOString().slice(0,10);
+document.getElementById('ssd-D').addEventListener('input', function(){
+  var val = this.value;
+  var sel = document.getElementById('ssd-D-select');
+  var match = Array.from(sel.options).some(function(opt){
+    if(opt.value === 'custom') return false;
+    return Number(opt.value) === Number(val);
+  });
+  sel.value = match ? String(Number(val)) : 'custom';
+});
+
+calcSSD();
+</script>
+
+<script>
+window.jrhDocMeta = {
+  "doc": "污水下水道管徑坡度設計計算書",
+  "codes": [
+    "Manning (1891) open channel flow formula",
+    "圓形管渠部分滿流精確幾何關係",
+    "常用污水下水道設計準則（自淨流速、沖刷流速、滿流比控制）"
+  ],
+  "notes": [
+    "本工具採圓形管渠部分滿流 Manning 公式精確解，直接以中心角 θ 二分法求解，未使用近似查表。",
+    "設計流量可由服務人口、平均日用水量及尖峰係數估算；正式設計時仍應依實際污水量調查、滲入量與未來成長率檢討。",
+    "當設計流量超過滿管流量時，本工具判定自由液面流無解，應加大管徑、提高坡度，或改採壓力流系統另行分析。",
+    "本工具僅做水理檢核，未含結構強度、覆土荷重、施工、通氣、下游尾水位及維護條件等設計要求。",
+    "正式送審文件應由具資格之土木或水利專業技師複核後使用。"
+  ]
+};
+</script>
+</body>
+</html>
